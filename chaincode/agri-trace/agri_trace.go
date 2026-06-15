@@ -303,6 +303,12 @@ func (c *AgriTraceContract) AddEvent(ctx contractapi.TransactionContextInterface
 	event.Timestamp = now()
 	event.Actor = clientID
 	event.ActorOrg = mspID
+	if event.Documents == nil {
+		event.Documents = []string{}
+	}
+	if event.Metadata == nil {
+		event.Metadata = map[string]string{}
+	}
 
 	batch.Events = append(batch.Events, event)
 	batch.UpdatedAt = event.Timestamp
@@ -363,6 +369,7 @@ func (c *AgriTraceContract) TransferCustody(ctx contractapi.TransactionContextIn
 		ActorOrg:    mspID,
 		Location:    location,
 		Description: fmt.Sprintf("Transferencia de custodia de '%s' a '%s'", batch.CurrentCustody, newCustody),
+		Documents:   []string{},
 		Metadata:    map[string]string{"previousCustody": batch.CurrentCustody, "newCustody": newCustody},
 	}
 

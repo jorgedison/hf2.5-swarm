@@ -5,8 +5,8 @@ CHANNEL_NAME="mychannel"
 COMPOSE_FILE="docker-compose.yaml"
 FABRIC_CFG_PATH=${PWD}
 CC_NAME="agri-trace"
-CC_VERSION="1.2"
-CC_SEQUENCE="3"
+CC_VERSION="1.3"
+CC_SEQUENCE="4"
 CC_PATH="/opt/gopath/src/github.com/hyperledger/fabric/peer/chaincode/agri-trace"
 
 ORDERER_CA=/opt/gopath/src/github.com/hyperledger/fabric/peer/crypto/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem

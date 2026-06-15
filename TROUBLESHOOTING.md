@@ -267,6 +267,29 @@ Cada cambio al código Go requiere un nuevo número de versión y secuencia:
 
 ---
 
+## 12. `return.events.0.documents: Invalid type. Expected: array, given: null` al agregar evento
+
+**Síntoma**
+```
+Error handling success response. Value did not match schema:
+1. return.events.0.documents: Invalid type. Expected: array, given: null
+2. return.events.0.metadata: Invalid type. Expected: object, given: null
+```
+
+**Causa**
+`AddEvent` agrega el nuevo evento al batch *después* de que `normalizeBatch` ya corrió (vía `GetBatch`). Los campos `Documents` y `Metadata` del evento nuevo quedan nil si el usuario no los envía.
+
+**Solución**
+Normalizar el evento recién construido antes de añadirlo al slice:
+```go
+if event.Documents == nil { event.Documents = []string{} }
+if event.Metadata == nil  { event.Metadata = map[string]string{} }
+batch.Events = append(batch.Events, event)
+```
+Aplicar lo mismo para el evento generado por `TransferCustody` (agregar `Documents: []string{}`).
+
+---
+
 ## Referencia rápida de diagnóstico
 
 ```bash
